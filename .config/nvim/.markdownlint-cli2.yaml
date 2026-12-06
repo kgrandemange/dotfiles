@@ -1,0 +1,3 @@
+# Config globale markdownlint, passée via --config (voir lua/plugins/markdown.lua)
+config:
+  MD013: false # line-length

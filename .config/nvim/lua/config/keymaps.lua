@@ -4,6 +4,18 @@
 
 local map = vim.keymap.set
 
+local function git_root()
+  local root = vim.fn.systemlist("git rev-parse --show-toplevel")[1]
+  if vim.v.shell_error ~= 0 then
+    return nil
+  end
+  return root
+end
+
+map("n", "<leader><leader>", function()
+  Snacks.picker.files({ cwd = git_root() })
+end, { desc = "Find Files (git root)" })
+
 vim.keymap.del("n", "<leader>bp")
 
 map("n", "<leader>bp", "<cmd>BufferLineMovePrev<cr>", { desc = "Move buffer left" })
